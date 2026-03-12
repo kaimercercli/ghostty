@@ -652,16 +652,19 @@ extension Ghostty {
             case GHOSTTY_ACTION_SIZE_LIMIT:
                 fallthrough
             case GHOSTTY_ACTION_QUIT_TIMER:
-                fallthrough
+                Ghostty.logger.info("known but unimplemented action action=\(action.tag.rawValue)")
+                return false
             case GHOSTTY_ACTION_SHOW_CHILD_EXITED:
                 Ghostty.logger.info("known but unimplemented action action=\(action.tag.rawValue)")
                 return false
+            default:
+                break
             case GHOSTTY_ACTION_COPY_TITLE_TO_CLIPBOARD:
                 return copyTitleToClipboard(app, target: target)
-            default:
-                Ghostty.logger.warning("unknown action action=\(action.tag.rawValue)")
-                return false
             }
+
+            Ghostty.logger.warning("unknown action action=\(action.tag.rawValue)")
+            return false
 
             // If we reached here then we assume performed since all unknown actions
             // are captured in the switch and return false.
